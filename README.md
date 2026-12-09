@@ -9,7 +9,7 @@ Skills pessoais para agentes (Claude Code, Cursor, Codex etc.). O objetivo é qu
 | [`frontend-react`](skills/frontend-react/SKILL.md) | React + TypeScript + Tailwind (web) | v0.2 |
 | `react-native` | React Native / Expo | planejada |
 | `backend-node` | Node.js + TypeScript, Drizzle (migrations) | planejada |
-| `backend-csharp` | C# / .NET, Hangfire, Unit of Work, Repository, Strategy, Factory | planejada |
+| [`backend-csharp`](skills/backend-csharp/SKILL.md) | C# / .NET: Clean Architecture, MediatR, Result, EF Core + Dapper, UoW, Repository, Strategy, Factory, Hangfire | v0.1 |
 
 ## Estrutura
 
@@ -59,7 +59,7 @@ Escreva o título e a referência rápida no positivo (o que fazer). O exemplo "
 
 ```bash
 # Claude Code (pessoal, todos os projetos)
-cp -r skills/frontend-react ~/.claude/skills/
+cp -r skills/frontend-react skills/backend-csharp ~/.claude/skills/
 
 # ou por projeto
 cp -r skills/frontend-react .claude/skills/
