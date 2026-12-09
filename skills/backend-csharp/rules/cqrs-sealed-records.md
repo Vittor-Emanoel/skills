@@ -29,4 +29,4 @@ public sealed record OrderItemInput(Guid ProductId, int Quantity);
 public sealed record OrderResponse(Guid Id, Guid CustomerId, decimal Total, string Status);
 ```
 
-Coleções em mensagens são `IReadOnlyList<T>`. O request da API e o command podem ser o mesmo tipo quando têm o mesmo formato; separe quando o command precisa de dado que não vem do body (id da rota, usuário autenticado).
+Sempre que possível, commands, queries e DTOs de request/response são records; só use classe quando um framework exigir (ex.: binding que precisa de setter). Coleções em mensagens são `IReadOnlyList<T>`. O request da API e o command podem ser o mesmo tipo quando têm o mesmo formato; separe quando o command precisa de dado que não vem do body (id da rota, usuário autenticado).

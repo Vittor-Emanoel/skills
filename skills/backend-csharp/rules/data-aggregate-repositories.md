@@ -46,4 +46,4 @@ internal sealed class OrderRepository(AppDbContext db) : IOrderRepository
 }
 ```
 
-Não existe `Update`: a entidade carregada já é rastreada, e as mudanças vão no commit. Listagens e telas não passam pelo repository: são queries Dapper (`data-dapper-reads`). Para performance de EF Core (N+1, `Include` demais, split query), use o skill `optimizing-ef-core-queries`.
+Não existe `Update`: a entidade carregada já é rastreada, e as mudanças vão no commit. O repository pode ter métodos de leitura que projetam direto em DTO com `AsNoTracking` quando a consulta é próxima do agregado; listagens e relatórios pesados vão para um read service com Dapper (`cqrs-command-query-split`). Para performance de EF Core (N+1, `Include` demais, split query), use o skill `optimizing-ef-core-queries`.

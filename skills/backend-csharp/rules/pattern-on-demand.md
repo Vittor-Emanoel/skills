@@ -6,7 +6,7 @@ tags: design-patterns, abstractions, interfaces
 
 ## Padrão sob demanda
 
-Uma interface ou padrão existe por um motivo concreto: mais de uma implementação (strategy), fronteira de I/O que o teste precisa trocar (repository, clock, e-mail, gateway) ou contrato entre camadas. Interface para toda classe, `IOrderService` com uma implementação só, `Manager`/`Helper`/`Processor` intermediários e factory para criar um tipo que só tem um jeito de ser criado adicionam pulos sem valor.
+Serviços são sempre consumidos por interface pelo container (`arch-dependency-inversion`). O que não se cria sem motivo é uma *camada extra*: factory para um tipo que só tem um jeito de ser criado, `Manager`/`Helper`/`Processor` que só repassam a chamada, wrapper de wrapper, ou serviço para uma regra que pertence à entidade.
 
 **Errado:**
 
@@ -27,4 +27,4 @@ public sealed class OrderTotalCalculatorFactory : IOrderTotalCalculatorFactory
 public decimal Total => _items.Sum(i => i.Price * i.Quantity);
 ```
 
-Pergunte antes de criar a abstração: qual é a segunda implementação, ou qual I/O este teste precisa isolar? Sem resposta, use a classe concreta. Repository, Unit of Work, Strategy e Factory são as ferramentas do projeto, cada uma para o seu problema (`data-aggregate-repositories`, `data-unit-of-work`, `pattern-strategy`, `pattern-factory`).
+Regra de cálculo sobre os dados da própria entidade é membro da entidade, não serviço. Antes de criar factory, strategy ou classe intermediária, pergunte qual problema ela resolve agora; sem resposta, não crie. Repository, Unit of Work, Strategy e Factory são as ferramentas do projeto, cada uma para o seu problema (`data-aggregate-repositories`, `data-unit-of-work`, `pattern-strategy`, `pattern-factory`).

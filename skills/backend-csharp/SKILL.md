@@ -4,7 +4,7 @@ description: Regras de código para backend C# / .NET com Clean Architecture, Co
 license: MIT
 metadata:
   author: vittor-emanoel
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Backend C#
@@ -19,9 +19,11 @@ A solution (`.sln`/`.slnx`, `.csproj`, `Directory.Packages.props`) é a fonte da
 - Endpoints: Controllers (`[ApiController]`) que só despacham para o MediatR
 - Casos de uso: MediatR com Commands e Queries (CQRS)
 - Erros de regra de negócio: Result pattern; exceção só para o inesperado
-- Escrita: EF Core atrás de Repository + Unit of Work
-- Leitura: Dapper com SQL parametrizado, retornando DTOs
-- Validação: FluentValidation num pipeline behavior do MediatR
+- Dependências: interfaces injetadas pelo container (inversão de dependência + SOLID)
+- Escrita: Repository + Unit of Work, sobre EF Core ou sobre Dapper com transação explícita (siga a variante do projeto)
+- Leitura: método de leitura do repository ou Dapper, sempre retornando DTO
+- Validação pura: DataAnnotations no DTO do request; regra de negócio na entidade/handler
+- Tempo real: SignalR por trás de uma interface, disparado só depois do commit
 - Jobs: Hangfire
 - Testes: xUnit + Moq
 
@@ -31,7 +33,10 @@ A solution (`.sln`/`.slnx`, `.csproj`, `Directory.Packages.props`) é a fonte da
 2. Todo handler, entidade com regra, strategy ou job novo sai acompanhado do teste unitário.
 3. Ao revisar, passe por todas as categorias. A revisão termina quando cada arquivo alterado foi checado contra cada regra aplicável e cada violação foi corrigida ou listada com o motivo de ficar.
 4. Quando uma regra conflitar com um padrão já consolidado no projeto, siga o projeto e aponte o conflito.
-5. Termine rodando `dotnet build` e `dotnet test` sem erros nem warnings novos.
+5. Toda mudança precisa ser retrocompatível com a versão anterior em produção (`arch-backward-compatible`).
+6. Termine rodando `dotnet build` e `dotnet test` sem erros nem warnings novos.
+
+Para chamadas a APIs de terceiros, retry, timeout, rate limit e webhooks, use o skill `csharp-external-integrations`.
 
 Para assuntos fora do escopo destas regras, use os especialistas do [dotnet/skills](https://github.com/dotnet/skills) quando estiverem instalados: `dotnet-webapi` (semântica HTTP e OpenAPI), `optimizing-ef-core-queries` (performance de EF Core), `test-anti-patterns` (revisão de testes) e `csharp-refactoring`. Estas regras prevalecem onde houver conflito de estilo.
 
@@ -63,16 +68,19 @@ Para assuntos fora do escopo destas regras, use os especialistas do [dotnet/skil
 ### 2. Arquitetura (CRITICAL)
 
 - `arch-layer-dependencies`: dependências apontam para dentro (Api → Application → Domain; Infrastructure implementa)
+- `arch-dependency-inversion`: dependa de interfaces e consuma tudo do container
+- `arch-solid`: SOLID no desenho de classes e interfaces
+- `arch-backward-compatible`: toda mudança é retrocompatível (API, jobs, erros, banco)
+- `arch-request-validation`: validação pura com DataAnnotations no DTO do request
 - `arch-thin-controllers`: controller só monta o request, chama `Send` e mapeia o Result
 - `arch-use-case-folders`: Application organizada por agregado e caso de uso
 - `arch-layer-registration`: cada camada registra seus serviços num `AddX` próprio
 
 ### 3. CQRS e MediatR (HIGH)
 
-- `cqrs-command-query-split`: command escreve pelo domínio; query lê com Dapper e devolve DTO
+- `cqrs-command-query-split`: command escreve pelo domínio; query lê pelo repository ou Dapper e devolve DTO
 - `cqrs-one-handler-per-use-case`: handler não chama outro handler nem `Send`
-- `cqrs-validation-pipeline`: validação de entrada em validator + pipeline behavior
-- `cqrs-sealed-records`: commands, queries e DTOs como `sealed record`
+- `cqrs-sealed-records`: commands, queries e DTOs como `sealed record` sempre que possível
 
 ### 4. Result pattern (HIGH)
 
@@ -83,8 +91,12 @@ Para assuntos fora do escopo destas regras, use os especialistas do [dotnet/skil
 ### 5. Persistência (HIGH)
 
 - `data-aggregate-repositories`: um repository por agregado, com métodos de intenção
-- `data-unit-of-work`: o handler confirma uma vez pela Unit of Work; repository não salva
+- `data-unit-of-work`: um commit por caso de uso; variante EF Core ou Dapper com repositories expostos pela Unit of Work
+- `data-tenant-context`: tenant definido uma vez por escopo e todo acesso a dados filtrado por ele
 - `data-dapper-reads`: leituras com Dapper, SQL parametrizado e projeção direta em DTO
+- `data-atomic-operations`: escrita tudo ou nada, segura sob concorrência
+- `data-notify-after-commit`: SignalR e efeitos externos só depois do commit, nunca dentro de transação
+- `data-migrations`: migrations retrocompatíveis (expand/contract) e sem índice sem necessidade
 - `data-ef-configurations`: mapeamento em `IEntityTypeConfiguration<T>`, sem data annotations no domínio
 
 ### 6. Testes (HIGH)
@@ -110,6 +122,8 @@ Para assuntos fora do escopo destas regras, use os especialistas do [dotnet/skil
 - `cs-nullable-honest`: nullable habilitado, sem `!` para calar o compilador
 - `cs-modern-syntax`: file-scoped namespace, primary constructor, collection expressions
 - `cs-sealed-by-default`: classes `sealed` e membros `private` por padrão
+- `cs-using-blocks`: `using (...) { }` sempre com bloco e chaves
+- `cs-utf8-encoding`: UTF-8 sempre; nunca `Encoding.ASCII`
 
 ### 10. Hangfire (MEDIUM)
 

@@ -31,7 +31,6 @@ internal sealed class OrderConfiguration : IEntityTypeConfiguration<Order>
         builder.Property(o => o.Description).HasMaxLength(200).IsRequired();
         builder.Property(o => o.Status).HasConversion<string>().HasMaxLength(30);
         builder.HasMany(o => o.Items).WithOne().HasForeignKey(i => i.OrderId);
-        builder.HasIndex(o => new { o.CustomerId, o.Status });
     }
 }
 ```
@@ -41,4 +40,4 @@ protected override void OnModelCreating(ModelBuilder modelBuilder) =>
     modelBuilder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);
 ```
 
-Migrations são geradas com `dotnet ef migrations add <Name>` em nome descritivo em inglês (`AddOrderStatusIndex`) e revisadas antes do commit. Nunca edite uma migration já aplicada em outro ambiente: crie outra. Colunas filtradas ou ordenadas pelas queries Dapper têm índice.
+Índice só entra na configuração quando existe necessidade comprovada. Regras de migration (retrocompatibilidade, índices) em `data-migrations`.
