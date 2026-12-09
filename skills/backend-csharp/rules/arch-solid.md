@@ -14,7 +14,7 @@ Cada princípio tem um sinal concreto no código. Antes de terminar, confira as 
 | **O**pen/closed | Comportamento novo entra como implementação nova (strategy, handler, behavior), sem editar o que já funciona | `switch` por tipo repetido em vários lugares, que cresce a cada tipo novo |
 | **L**iskov substitution | Toda implementação de uma interface honra o contrato inteiro | Implementação que lança `NotImplementedException` ou ignora parâmetro |
 | **I**nterface segregation | Interfaces pequenas, do ponto de vista de quem consome (`IOrderReadService` separado de `IOrderRepository`) | Interface com métodos que metade dos consumidores não usa |
-| **D**ependency inversion | Camadas internas declaram interfaces, `Infrastructure` implementa, o container injeta (`arch-dependency-inversion`) | `Application` referenciando EF Core, Dapper ou SDK externo |
+| **D**ependency inversion | Camadas internas declaram interfaces, `Infrastructure` implementa, o container injeta (`arch-dependency-inversion`) | `Application` referenciando Dapper, driver de banco ou SDK externo |
 
 **Errado:**
 

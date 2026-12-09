@@ -31,4 +31,4 @@ if (customer is null)
 return customer.Email;
 ```
 
-Use `required` para propriedades obrigatórias, `is null` / `is not null` para checagem e `?? throw` só para configuração obrigatória na inicialização. Para `Nullable<T>` já validado (`[Required] Guid?` no request), use `.Value`, não `!`. Exceção: a propriedade de navegação do EF e o construtor privado do EF podem usar `= null!`, porque o EF preenche o valor.
+Use `required` para propriedades obrigatórias, `is null` / `is not null` para checagem e `?? throw` só para configuração obrigatória na inicialização. Para `Nullable<T>` já validado (`[Required] Guid?` no request), use `.Value`, não `!`. Exceção: em projeto com EF, a propriedade de navegação e o construtor privado do EF podem usar `= null!`, porque o EF preenche o valor.

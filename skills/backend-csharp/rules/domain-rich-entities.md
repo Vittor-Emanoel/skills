@@ -51,4 +51,4 @@ public sealed class Order : Entity
 }
 ```
 
-O construtor `private` sem parâmetros existe só para o EF. Coleções são expostas como `IReadOnlyList<T>`. A entidade recebe a data como parâmetro em vez de chamar `DateTime.UtcNow`. Valores com regra própria (e-mail, dinheiro, documento) viram value objects (`sealed record`) validados na criação.
+Com Dapper, hidratação de estado privado usa um construtor privado ou factory de reconstituição na entidade (um construtor `private` sem parâmetros só é necessário se o projeto usa EF). Coleções são expostas como `IReadOnlyList<T>`. A entidade recebe a data como parâmetro em vez de chamar `DateTime.UtcNow`. Valores com regra própria (e-mail, dinheiro, documento) viram value objects (`sealed record`) validados na criação.

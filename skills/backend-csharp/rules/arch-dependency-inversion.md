@@ -15,7 +15,7 @@ Toda classe recebe suas dependências pelo construtor, tipadas pela interface, e
 ```csharp
 public sealed class CreateOrderCommandHandler
 {
-    private readonly OrderRepository _orders = new(new AppDbContext());
+    private readonly OrderRepository orders = new(new SqlConnection(connectionString));
 
     public async Task<Result<Guid>> Handle(CreateOrderCommand request, CancellationToken ct)
     {
@@ -51,4 +51,4 @@ services.AddSingleton<IDateTimeProvider, SystemDateTimeProvider>();
 services.AddHttpClient<IPricingClient, PricingClient>(c => c.BaseAddress = new Uri(options.PricingUrl));
 ```
 
-Respeite os lifetimes: singleton não depende de scoped (DbContext, repository). `HttpClient` sempre por `AddHttpClient`/typed client. Exceção: na Unit of Work com Dapper (`data-unit-of-work`, variante B), os repositories são criados pela própria Unit of Work porque dependem da conexão e da transação dela; quem consome recebe a Unit of Work do container. Entidades, value objects e DTOs são criados com `new` ou factory method; DI é para serviços, não para dados. Construtor com mais de cinco dependências é sinal de que a classe faz coisas demais (`arch-solid`).
+Respeite os lifetimes: singleton não depende de scoped (conexão, repository, Unit of Work). `HttpClient` sempre por `AddHttpClient`/typed client. Exceção: na Unit of Work com Dapper (`data-unit-of-work`), os repositories são criados pela própria Unit of Work porque dependem da conexão e da transação dela; quem consome recebe a Unit of Work do container. Entidades, value objects e DTOs são criados com `new` ou factory method; DI é para serviços, não para dados. Construtor com mais de cinco dependências é sinal de que a classe faz coisas demais (`arch-solid`).

@@ -1,12 +1,14 @@
 ---
-title: Mapeamento em IEntityTypeConfiguration, sem data annotations no domínio
+title: Com EF Core, mapeamento em IEntityTypeConfiguration, sem data annotations no domínio
 impact: HIGH
-tags: ef-core, mapping, migrations
+tags: ef-core, mapping
 ---
 
 ## Configuração do EF fora do domínio
 
-Mapeamento de tabela, colunas, chaves, índices e value objects fica numa classe `IEntityTypeConfiguration<T>` por entidade, em `Infrastructure`. Atributos como `[Table]`, `[Column]` e `[Required]` na entidade acoplam o domínio ao EF, e um `OnModelCreating` gigante vira ponto de conflito.
+Vale só para projetos que já usam EF Core; o padrão é Dapper (`data-aggregate-repositories`).
+
+Mapeamento de tabela, colunas, chaves e value objects fica numa classe `IEntityTypeConfiguration<T>` por entidade, em `Infrastructure`. Atributos como `[Table]`, `[Column]` e `[Required]` na entidade acoplam o domínio ao EF, e um `OnModelCreating` gigante vira ponto de conflito.
 
 **Errado:**
 
@@ -40,4 +42,4 @@ protected override void OnModelCreating(ModelBuilder modelBuilder) =>
     modelBuilder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);
 ```
 
-Índice só entra na configuração quando existe necessidade comprovada. Regras de migration (retrocompatibilidade, índices) em `data-migrations`.
+Índice só entra na configuração quando existe necessidade comprovada. Regras de migration em `data-migrations`; performance de queries EF no skill `optimizing-ef-core-queries`.

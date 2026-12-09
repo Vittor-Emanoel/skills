@@ -6,21 +6,20 @@ tags: hangfire, jobs, mediatr
 
 ## Job fino
 
-O Hangfire serializa os argumentos do job em JSON e guarda no storage. Passar entidade, DTO grande ou `DbContext` como argumento gera payload enorme, dado velho quando o job roda e falha de desserialização depois de um deploy. O job recebe ids e valores pequenos, e o trabalho vai para um command do MediatR, para que a regra continue testável e passe pelo mesmo pipeline.
+O Hangfire serializa os argumentos do job em JSON e guarda no storage. Passar entidade, DTO grande ou conexão ou serviço como argumento gera payload enorme, dado velho quando o job roda e falha de desserialização depois de um deploy. O job recebe ids e valores pequenos, e o trabalho vai para um command do MediatR, para que a regra continue testável e passe pelo mesmo pipeline.
 
 **Errado:**
 
 ```csharp
 BackgroundJob.Enqueue(() => emailService.SendConfirmation(order, customer, db));
 
-public sealed class SendConfirmationJob(AppDbContext db, ISmtpClient smtp)
+public sealed class SendConfirmationJob(IDbConnection connection, ISmtpClient smtp)
 {
     public void Run(Order order)
     {
-        var customer = db.Customers.Find(order.CustomerId);
+        var customer = connection.QuerySingle<Customer>("SELECT * FROM customers WHERE id = " + order.CustomerId);
         smtp.Send(...);
         order.ConfirmationSentAt = DateTime.Now;
-        db.SaveChanges();
     }
 }
 ```

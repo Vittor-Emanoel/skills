@@ -1,55 +1,58 @@
 ---
-title: Queries Dapper e repositories testados contra banco real
+title: Testes de integração e e2e com Testcontainers
 impact: HIGH
-tags: testing, integration, testcontainers, dapper
+tags: testing, integration, e2e, testcontainers, dapper
 ---
 
-## Integração com banco real
+## Integração e e2e com Testcontainers
 
-SQL escrito à mão e mapeamento do EF só são provados contra o banco de verdade. Mockar `IDbConnection` ou usar o provider InMemory do EF testa o mock, não o SQL. Use Testcontainers com o mesmo banco de produção e `WebApplicationFactory` para testes de endpoint.
+SQL escrito à mão, migrations e o fluxo HTTP de ponta a ponta só são provados contra infraestrutura de verdade. Testes de integração e e2e sobem as dependências com Testcontainers (o mesmo banco e versão de produção, Redis, etc.), rodam as migrations do projeto e usam `WebApplicationFactory` para o fluxo HTTP. Mockar `IDbConnection`, usar SQLite no lugar do banco real ou o provider InMemory do EF testa o mock, não o sistema.
 
 **Errado:**
 
 ```csharp
-var options = new DbContextOptionsBuilder<AppDbContext>().UseInMemoryDatabase("test").Options;
 var connection = new Mock<IDbConnection>();
+var connection = new SqliteConnection("Data Source=:memory:");
+var options = new DbContextOptionsBuilder<AppDbContext>().UseInMemoryDatabase("test").Options;
 ```
 
 **Certo:**
 
 ```csharp
-public sealed class DatabaseFixture : IAsyncLifetime
+public sealed class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
 {
-    private readonly PostgreSqlContainer _container = new PostgreSqlBuilder().WithImage("postgres:17").Build();
+    private readonly MariaDbContainer _database = new MariaDbBuilder().WithImage("mariadb:11.4").Build();
 
-    public string ConnectionString => _container.GetConnectionString();
+    public string ConnectionString => _database.GetConnectionString();
 
     public async ValueTask InitializeAsync()
     {
-        await _container.StartAsync();
-        await using (var db = new AppDbContext(new DbContextOptionsBuilder<AppDbContext>().UseNpgsql(ConnectionString).Options))
-        {
-            await db.Database.MigrateAsync();
-        }
+        await _database.StartAsync();
+        MigrationRunner.MigrateUp(ConnectionString);
     }
 
-    public ValueTask DisposeAsync() => _container.DisposeAsync();
+    protected override void ConfigureWebHost(IWebHostBuilder builder) =>
+        builder.UseSetting("ConnectionStrings:Database", ConnectionString);
+
+    public new async ValueTask DisposeAsync() => await _database.DisposeAsync();
 }
 
-public sealed class GetCustomerOrdersQueryHandlerTests(DatabaseFixture database) : IClassFixture<DatabaseFixture>
+public sealed class CreateOrderEndpointTests(ApiFactory factory) : IClassFixture<ApiFactory>
 {
     [Fact]
-    public async Task Handle_WhenCustomerHasOrders_ReturnsNewestFirst()
+    public async Task Post_WhenRequestIsValid_CreatesOrderAndReturns201()
     {
-        var customerId = await database.SeedCustomerWithOrdersAsync(count: 3);
-        var handler = new GetCustomerOrdersQueryHandler(new NpgsqlConnectionFactory(database.ConnectionString));
+        var client = factory.CreateAuthenticatedClient(clientId: 42);
 
-        var result = await handler.Handle(new GetCustomerOrdersQuery(customerId, Page: 1, Size: 10), CancellationToken.None);
+        using (var response = await client.PostAsJsonAsync("api/orders", OrderRequests.Valid()))
+        {
+            Assert.Equal(HttpStatusCode.Created, response.StatusCode);
 
-        Assert.Equal(3, result.Value.Items.Count);
-        Assert.True(result.Value.Items.SequenceEqual(result.Value.Items.OrderByDescending(o => o.CreatedAt)));
+            var id = await response.Content.ReadFromJsonAsync<Guid>();
+            Assert.True(await factory.OrderExistsAsync(clientId: 42, id));
+        }
     }
 }
 ```
 
-Integração cobre queries Dapper, repositories, configurações EF e o fluxo HTTP de ponta a ponta. Regra de negócio continua coberta por teste unitário. Cada teste prepara e limpa os próprios dados (Respawn ou transação revertida).
+Integração cobre repositories e read services Dapper contra o banco real; e2e cobre o endpoint inteiro (autenticação, validação, handler, banco). Regra de negócio continua coberta por teste unitário (`test-handler-unit`). Cada teste prepara os próprios dados e não depende da ordem de execução (Respawn ou dados isolados por tenant). Crie os testes, mas não rode a suíte: informe quais testes foram criados e o comando para rodá-los.

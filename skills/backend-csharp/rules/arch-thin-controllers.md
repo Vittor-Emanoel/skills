@@ -19,12 +19,11 @@ public async Task<IActionResult> Create(CreateOrderRequest request)
 
     try
     {
-        var customer = await _db.Customers.FindAsync(request.CustomerId);
+        var customer = await customers.GetByIdAsync(request.CustomerId);
         if (customer is null) return NotFound();
 
         var order = new Order { CustomerId = customer.Id, Items = request.Items };
-        _db.Orders.Add(order);
-        await _db.SaveChangesAsync();
+        await orders.SaveAsync(order);
         return Ok(order);
     }
     catch (Exception ex)

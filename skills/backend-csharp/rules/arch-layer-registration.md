@@ -11,7 +11,7 @@ Cada camada expõe um método de extensão (`AddApplication`, `AddInfrastructure
 **Errado:**
 
 ```csharp
-builder.Services.AddDbContext<AppDbContext>(o => o.UseNpgsql(cs));
+builder.Services.AddScoped<IDbConnection>(_ => new MySqlConnection(cs));
 builder.Services.AddScoped<IOrderRepository, OrderRepository>();
 builder.Services.AddScoped<ICustomerRepository, CustomerRepository>();
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
@@ -37,10 +37,8 @@ public static class DependencyInjection
         var connectionString = configuration.GetConnectionString("Database")
             ?? throw new InvalidOperationException("Connection string 'Database' is missing");
 
-        services.AddDbContext<AppDbContext>(o => o.UseNpgsql(connectionString));
-        services.AddScoped<IUnitOfWork>(sp => sp.GetRequiredService<AppDbContext>());
-        services.AddScoped<IOrderRepository, OrderRepository>();
-        services.AddSingleton<IDbConnectionFactory>(new NpgsqlConnectionFactory(connectionString));
+        services.AddScoped<IDbConnection>(_ => new MySqlConnection(connectionString));
+        services.AddScoped<IUnitOfWork, UnitOfWork>();
 
         return services;
     }

@@ -36,4 +36,4 @@ public async Task<Result> Handle(PayOrderCommand request, CancellationToken ct)
 }
 ```
 
-O token é o último parâmetro e se chama `ct` ou `cancellationToken`, conforme o projeto. Chamadas independentes rodam juntas com `Task.WhenAll`, mas nunca duas operações ao mesmo tempo no mesmo `DbContext`. `Task.Run` não serve para "deixar async" uma chamada síncrona em código ASP.NET.
+O token é o último parâmetro e se chama `ct` ou `cancellationToken`, conforme o projeto. Chamadas independentes rodam juntas com `Task.WhenAll`, mas nunca duas operações ao mesmo tempo na mesma conexão/transação. `Task.Run` não serve para "deixar async" uma chamada síncrona em código ASP.NET.

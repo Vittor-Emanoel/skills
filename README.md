@@ -10,7 +10,7 @@ Skills pessoais para agentes (Claude Code, Cursor, Codex etc.). O objetivo é qu
 | [`csharp-external-integrations`](skills/csharp-external-integrations/SKILL.md) | Integrações externas em C#: HttpClient, retry, timeout, circuit breaker, rate limit, webhooks | v0.1 |
 | `react-native` | React Native / Expo | planejada |
 | `backend-node` | Node.js + TypeScript, Drizzle (migrations) | planejada |
-| [`backend-csharp`](skills/backend-csharp/SKILL.md) | C# / .NET: Clean Architecture, MediatR, Result, EF Core + Dapper, UoW, Repository, Strategy, Factory, Hangfire | v0.1 |
+| [`backend-csharp`](skills/backend-csharp/SKILL.md) | C# / .NET: Clean Architecture, MediatR, Result, Dapper, UoW, Repository, Strategy, Factory, Hangfire | v0.2 |
 
 ## Estrutura
 

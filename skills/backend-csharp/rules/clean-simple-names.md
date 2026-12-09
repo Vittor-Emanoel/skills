@@ -24,4 +24,4 @@ var activeOrders = orders.Where(o => o.IsActive).ToList();
 public Task<Result> CreateAsync(...);
 ```
 
-Siga as convenções do .NET: PascalCase para tipos e membros, `_camelCase` para campos privados, `I` só em interfaces, sufixo `Async` em métodos assíncronos. Casos de uso seguem `CreateOrderCommand` / `CreateOrderCommandHandler`, `GetOrderByIdQuery`.
+Siga as convenções do .NET: PascalCase para tipos e membros, `I` só em interfaces, sufixo `Async` em métodos assíncronos. Prefixo de campo privado (`_field`, `field`, `m_field`) segue o que o projeto já usa; copie o estilo dos arquivos vizinhos. Casos de uso seguem `CreateOrderCommand` / `CreateOrderCommandHandler`, `GetOrderByIdQuery`.

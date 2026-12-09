@@ -21,7 +21,7 @@ public class CreateOrderCommandHandler : IRequestHandler<CreateOrderCommand, Res
 **Certo:**
 
 ```csharp
-internal sealed class OrderRepository(AppDbContext db) : IOrderRepository { }
+internal sealed class OrderRepository(int clientId, IDbConnection connection, IDbTransaction? transaction) : IOrderRepository { }
 
 public sealed class CreateOrderCommandHandler(IOrderRepository orders, IUnitOfWork unitOfWork)
     : IRequestHandler<CreateOrderCommand, Result<Guid>> { }

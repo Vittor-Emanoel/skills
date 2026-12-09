@@ -30,6 +30,7 @@ O `package.json` e a árvore de `src/` do projeto são a fonte da verdade: siga 
 2. Todo componente, controller hook ou util novo sai acompanhado do teste unitário.
 3. Ao revisar, passe por todas as categorias. A revisão termina quando cada arquivo alterado foi checado contra cada regra aplicável e cada violação foi corrigida ou listada com o motivo de ficar.
 4. Quando uma regra conflitar com um padrão já consolidado no projeto, siga o projeto e aponte o conflito.
+5. Crie os testes, mas deixe a execução para o usuário: informe quais testes foram criados e o comando para rodá-los.
 
 ## Categorias por prioridade
 

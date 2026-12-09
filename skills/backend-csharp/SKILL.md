@@ -1,6 +1,6 @@
 ---
 name: backend-csharp
-description: Regras de código para backend C# / .NET com Clean Architecture, Controllers + MediatR (CQRS), Result pattern, EF Core + Dapper, Unit of Work, Repository, Strategy, Factory e Hangfire. Use ao escrever, revisar, refatorar ou testar código C# de API, handlers, domínio, persistência ou jobs.
+description: Regras de código para backend C# / .NET com Clean Architecture, Controllers + MediatR (CQRS), Result pattern, Dapper (EF Core quando o projeto já usa), Unit of Work, Repository, Strategy, Factory e Hangfire. Use ao escrever, revisar, refatorar ou testar código C# de API, handlers, domínio, persistência ou jobs.
 license: MIT
 metadata:
   author: vittor-emanoel
@@ -20,21 +20,23 @@ A solution (`.sln`/`.slnx`, `.csproj`, `Directory.Packages.props`) é a fonte da
 - Casos de uso: MediatR com Commands e Queries (CQRS)
 - Erros de regra de negócio: Result pattern; exceção só para o inesperado
 - Dependências: interfaces injetadas pelo container (inversão de dependência + SOLID)
-- Escrita: Repository + Unit of Work, sobre EF Core ou sobre Dapper com transação explícita (siga a variante do projeto)
-- Leitura: método de leitura do repository ou Dapper, sempre retornando DTO
+- Acesso a dados: Dapper para escrita e leitura (EF Core só quando o projeto já usa)
+- Escrita: Repository + Unit of Work com transação explícita
+- Leitura: método de leitura do repository ou read service Dapper, sempre retornando DTO
+- Migrations: FluentMigrator
 - Validação pura: DataAnnotations no DTO do request; regra de negócio na entidade/handler
 - Tempo real: SignalR por trás de uma interface, disparado só depois do commit
 - Jobs: Hangfire
-- Testes: xUnit + Moq
+- Testes: xUnit + Moq para unitários; Testcontainers + `WebApplicationFactory` para integração e e2e
 
 ## Como aplicar
 
 1. Antes de escrever, leia a estrutura da solution e as regras CRITICAL e HIGH que tocam o que você vai mexer.
-2. Todo handler, entidade com regra, strategy ou job novo sai acompanhado do teste unitário.
+2. Todo handler, entidade com regra, strategy ou job novo sai acompanhado do teste (unitário; integração/e2e quando toca SQL ou endpoint).
 3. Ao revisar, passe por todas as categorias. A revisão termina quando cada arquivo alterado foi checado contra cada regra aplicável e cada violação foi corrigida ou listada com o motivo de ficar.
 4. Quando uma regra conflitar com um padrão já consolidado no projeto, siga o projeto e aponte o conflito.
 5. Toda mudança precisa ser retrocompatível com a versão anterior em produção (`arch-backward-compatible`).
-6. Termine rodando `dotnet build` e `dotnet test` sem erros nem warnings novos.
+6. Termine com `dotnet build` sem erros nem warnings novos. Crie os testes, mas deixe a execução para o usuário: informe quais testes foram criados e o comando para rodá-los (`dotnet test`).
 
 Para chamadas a APIs de terceiros, retry, timeout, rate limit e webhooks, use o skill `csharp-external-integrations`.
 
@@ -97,13 +99,13 @@ Para assuntos fora do escopo destas regras, use os especialistas do [dotnet/skil
 - `data-atomic-operations`: escrita tudo ou nada, segura sob concorrência
 - `data-notify-after-commit`: SignalR e efeitos externos só depois do commit, nunca dentro de transação
 - `data-migrations`: migrations retrocompatíveis (expand/contract) e sem índice sem necessidade
-- `data-ef-configurations`: mapeamento em `IEntityTypeConfiguration<T>`, sem data annotations no domínio
+- `data-ef-configurations`: só para projetos com EF Core; mapeamento em `IEntityTypeConfiguration<T>`, sem data annotations no domínio
 
 ### 6. Testes (HIGH)
 
 - `test-handler-unit`: handler testado com xUnit + Moq, verificando o Result
 - `test-self-explanatory`: nome do teste diz cenário e resultado, em inglês, sem comentários
-- `test-integration-real-db`: queries Dapper e repositories testados contra banco real
+- `test-integration-real-db`: integração e e2e com Testcontainers e `WebApplicationFactory`, sem mock de banco
 
 ### 7. Domínio (MEDIUM-HIGH)
 

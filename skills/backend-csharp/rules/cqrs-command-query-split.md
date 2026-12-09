@@ -10,7 +10,7 @@ Command muda estado: carrega o agregado pelo repository, chama comportamento da 
 
 Query só lê e devolve um DTO de resposta, nunca a entidade. A leitura pode vir de dois lugares, conforme o que o projeto já tem:
 
-- **Método de leitura no repository** quando ele já existe ou quando a consulta é usada também por commands: projeção com `AsNoTracking` + `Select` direto no DTO.
+- **Método de leitura no repository** quando ele já existe ou quando a consulta é usada também por commands: consulta Dapper que projeta direto no DTO.
 - **Dapper** para telas, listagens, relatórios e consultas com join/agregação que não têm a ver com o modelo de escrita.
 
 Antes de criar uma query nova, procure um método no repository que já responda. Não duplique a mesma consulta nos dois lugares.
@@ -37,17 +37,22 @@ public interface IOrderRepository
 {
     Task<Order?> GetByIdAsync(Guid id, CancellationToken ct);
     Task<OrderResponse?> GetResponseByIdAsync(Guid id, CancellationToken ct);
-    void Add(Order order);
+    Task SaveAsync(Order order, CancellationToken ct);
 }
 
-internal sealed class OrderRepository(AppDbContext db) : IOrderRepository
+internal sealed class OrderRepository(int clientId, IDbConnection connection, IDbTransaction? transaction) : IOrderRepository
 {
-    public Task<OrderResponse?> GetResponseByIdAsync(Guid id, CancellationToken ct) =>
-        db.Orders
-            .AsNoTracking()
-            .Where(o => o.Id == id)
-            .Select(o => new OrderResponse(o.Id, o.CustomerId, o.Total, o.Status.ToString()))
-            .SingleOrDefaultAsync(ct);
+    public Task<OrderResponse?> GetResponseByIdAsync(Guid id, CancellationToken ct)
+    {
+        const string sql = """
+            SELECT id, customer_id AS CustomerId, total, status
+            FROM orders
+            WHERE client_id = @ClientId AND id = @Id
+            """;
+
+        return connection.QuerySingleOrDefaultAsync<OrderResponse>(
+            new CommandDefinition(sql, new { ClientId = clientId, Id = id }, transaction, cancellationToken: ct));
+    }
 }
 
 public sealed class GetOrderByIdQueryHandler(IOrderRepository orders)
@@ -72,4 +77,4 @@ public sealed class GetCustomerOrdersQueryHandler(IOrderReadService reads)
 }
 ```
 
-O handler depende de uma interface (`IOrderRepository`, `IOrderReadService`) e a implementação com EF ou Dapper fica em `Infrastructure` (`arch-dependency-inversion`). Query nunca escreve, nem `LastViewedAt`. Detalhes de SQL em `data-dapper-reads`.
+O handler depende de uma interface (`IOrderRepository`, `IOrderReadService`) e a implementação fica em `Infrastructure` (`arch-dependency-inversion`). Query nunca escreve, nem `LastViewedAt`. Detalhes de SQL em `data-dapper-reads`.
