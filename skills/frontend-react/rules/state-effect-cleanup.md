@@ -14,7 +14,7 @@ Effects rodam de novo quando as deps mudam e rodam duas vezes em dev (StrictMode
 useEffect(() => {
   fetch(`/api/search?q=${query}`)
     .then((r) => r.json())
-    .then(setResults) // resposta de "ab" pode chegar depois de "abc"
+    .then(setResults)
 }, [query])
 
 useEffect(() => {

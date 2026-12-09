@@ -11,15 +11,15 @@ Uma `div` com `onClick` não recebe foco pelo teclado, não responde a Enter/Esp
 **Errado:**
 
 ```tsx
-<div onClick={onDelete} className="cursor-pointer">Excluir</div>
-<span onClick={() => navigate('/orders')}>Pedidos</span>
+<div onClick={onDelete} className="cursor-pointer">Delete</div>
+<span onClick={() => navigate('/orders')}>Orders</span>
 ```
 
 **Certo:**
 
 ```tsx
-<button type="button" onClick={onDelete}>Excluir</button>
-<Link to="/orders">Pedidos</Link>
+<button type="button" onClick={onDelete}>Delete</button>
+<Link to="/orders">Orders</Link>
 ```
 
-A regra prática: ação vira `<button>` (com `type` explícito dentro de forms) e navegação vira `<a>`/`<Link>`. Para componentes interativos complexos (dialog, combobox, menu, tabs), use os primitivos acessíveis já adotados no projeto (Radix, React Aria, Base UI) em vez de montar à mão.
+A regra prática: ação vira `<button>` (com `type` explícito dentro de forms) e navegação vira `<a>`/`<Link>`. Para componentes interativos complexos, veja `arch-headless-primitives`.

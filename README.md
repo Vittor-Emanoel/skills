@@ -6,7 +6,7 @@ Skills pessoais para agentes (Claude Code, Cursor, Codex etc.). O objetivo é qu
 
 | Skill | Escopo | Status |
 |---|---|---|
-| [`frontend-react`](skills/frontend-react/SKILL.md) | React + TypeScript + Tailwind (web) | v0.1 |
+| [`frontend-react`](skills/frontend-react/SKILL.md) | React + TypeScript + Tailwind (web) | v0.2 |
 | `react-native` | React Native / Expo | planejada |
 | `backend-node` | Node.js + TypeScript, Drizzle (migrations) | planejada |
 | `backend-csharp` | C# / .NET, Hangfire, Unit of Work, Repository, Strategy, Factory | planejada |
@@ -23,7 +23,7 @@ O formato segue o [vercel-react-best-practices](https://github.com/vercel-labs/a
 
 ## Adicionando uma regra
 
-1. Escolha a categoria e use o prefixo dela no id (`state-`, `ts-`, `data-` ...).
+1. Escolha a categoria e use o prefixo dela no id (`clean-`, `state-`, `ts-` ...).
 2. Crie `rules/<id>.md` a partir do template abaixo.
 3. Adicione uma linha na referência rápida do `SKILL.md`, na categoria certa.
 

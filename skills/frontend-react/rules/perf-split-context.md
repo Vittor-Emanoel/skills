@@ -17,9 +17,9 @@ Todo consumidor de um context re-renderiza quando o `value` muda. Um provider ú
 **Certo:**
 
 ```tsx
-<UserProvider>        {/* muda raramente */}
+<UserProvider>
   <ThemeProvider>
-    <CartProvider>    {/* muda em interações */}
+    <CartProvider>
 ```
 
 ```tsx

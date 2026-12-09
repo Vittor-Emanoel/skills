@@ -36,4 +36,4 @@ async function getOrders(): Promise<Order[]> {
 }
 ```
 
-Valide uma vez, na camada de API (`features/<x>/api.ts`). Componentes recebem dado já tipado. Se o projeto gera tipos do OpenAPI, use os gerados e não escreva interface à mão.
+Valide uma vez, na camada de API/serviços. Componentes recebem dado já tipado. Se o projeto gera tipos do OpenAPI, use os gerados e não escreva interface à mão.

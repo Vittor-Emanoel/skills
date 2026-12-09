@@ -26,7 +26,6 @@ const badgeColor = {
 
 <span className={badgeColor[color]} />
 
-// valor contínuo vindo de dado: CSS variable ou style
 <div className="w-(--bar-width)" style={{ '--bar-width': `${pct}%` } as CSSProperties} />
 ```
 

@@ -24,7 +24,7 @@ const user = users.find((u) => u.id === id)
 if (!user) return <NotFound />
 
 const el = document.getElementById('root')
-if (!(el instanceof HTMLDivElement)) throw new Error('#root não encontrado')
+if (!(el instanceof HTMLDivElement)) throw new Error('#root not found')
 
 const data = OrderListSchema.parse(await res.json())
 

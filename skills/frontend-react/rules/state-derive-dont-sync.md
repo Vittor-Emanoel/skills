@@ -29,6 +29,6 @@ const fullName = `${firstName} ${lastName}`
 const visible = todos.filter((t) => !t.done)
 ```
 
-Se o cálculo for caro de verdade (medido), envolva em `useMemo`. Veja `perf-memo-on-evidence`.
+Derivação com regra (várias condições, validação) fica no controller hook, não no JSX (`arch-controller-hook`). Se o cálculo for caro de verdade (medido), envolva em `useMemo`. Veja `perf-memo-on-evidence`.
 
 Para resetar state quando uma prop muda, use `key` no componente pai (`<Profile key={userId} />`), não um effect.

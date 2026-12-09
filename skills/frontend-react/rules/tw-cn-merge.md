@@ -18,7 +18,6 @@ Concatenar strings de classe deixa `undefined`, `false` e espaços duplos no DOM
 **Certo:**
 
 ```ts
-// lib/cn.ts
 import { clsx, type ClassValue } from 'clsx'
 import { twMerge } from 'tailwind-merge'
 export const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs))

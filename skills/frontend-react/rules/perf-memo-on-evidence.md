@@ -13,7 +13,7 @@ Envolver tudo em `useMemo`/`useCallback` adiciona ruído, deps para manter e cus
 ```tsx
 const total = useMemo(() => price * qty, [price, qty])
 const handleClick = useCallback(() => setOpen(true), [])
-return <button onClick={handleClick}>{total}</button> // <button> não é memo
+return <button onClick={handleClick}>{total}</button>
 ```
 
 **Certo:**

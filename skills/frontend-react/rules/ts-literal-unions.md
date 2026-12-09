@@ -19,14 +19,13 @@ enum Status { Pending, Paid, Canceled }
 ```ts
 type Status = 'pending' | 'paid' | 'canceled'
 
-// quando precisa iterar ou mapear rótulos
 export const STATUS = ['pending', 'paid', 'canceled'] as const
 export type Status = (typeof STATUS)[number]
 
 export const STATUS_LABEL = {
-  pending: 'Pendente',
-  paid: 'Pago',
-  canceled: 'Cancelado',
+  pending: 'Pending',
+  paid: 'Paid',
+  canceled: 'Canceled',
 } satisfies Record<Status, string>
 ```
 

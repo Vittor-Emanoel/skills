@@ -12,15 +12,15 @@ Cada `await` em sequência soma a latência inteira de uma requisição. Se B n�
 
 ```ts
 const user = await getUser(id)
-const orders = await getOrders(id)      // não depende de user
-const settings = await getSettings(id)  // não depende de nada
+const orders = await getOrders(id)
+const settings = await getSettings(id)
 ```
 
 ```tsx
 function Page({ id }: Props) {
   const { data: user } = useUser(id)
   if (!user) return <Spinner />
-  return <Orders userId={id} /> // só começa a buscar depois de user
+  return <Orders userId={id} />
 }
 ```
 
@@ -37,7 +37,7 @@ const [user, orders, settings] = await Promise.all([
 ```tsx
 function Page({ id }: Props) {
   const user = useUser(id)
-  const orders = useOrders(id) // as duas queries começam no mesmo render
+  const orders = useOrders(id)
 }
 ```
 

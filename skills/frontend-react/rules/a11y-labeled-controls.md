@@ -22,12 +22,12 @@ Input sem label e botão só com ícone não têm nome para leitor de tela e tes
 <label htmlFor="email">Email</label>
 <input id="email" type="email" autoComplete="email" />
 
-<button type="button" onClick={onClose} aria-label="Fechar">
+<button type="button" onClick={onClose} aria-label="Close">
   <XIcon aria-hidden />
 </button>
 
-<img src={avatar} alt={`Foto de ${user.name}`} />
-<img src={divider} alt="" /> {/* decorativa */}
+<img src={avatar} alt={`${user.name} avatar`} />
+<img src={divider} alt="" />
 ```
 
 Use `useId()` para gerar ids de label/descrição em componentes reutilizáveis. Erros de campo ficam ligados ao input com `aria-describedby` e `aria-invalid`.

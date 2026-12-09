@@ -16,11 +16,11 @@ const [submitted, setSubmitted] = useState(false)
 useEffect(() => {
   if (submitted) {
     api.post('/orders', order)
-    toast.success('Pedido enviado')
+    toast.success('Order sent')
   }
 }, [submitted])
 
-return <button onClick={() => setSubmitted(true)}>Enviar</button>
+return <button onClick={() => setSubmitted(true)}>Send</button>
 ```
 
 **Certo:**
@@ -28,10 +28,10 @@ return <button onClick={() => setSubmitted(true)}>Enviar</button>
 ```tsx
 async function handleSubmit() {
   await api.post('/orders', order)
-  toast.success('Pedido enviado')
+  toast.success('Order sent')
 }
 
-return <button onClick={handleSubmit}>Enviar</button>
+return <button onClick={handleSubmit}>Send</button>
 ```
 
 Cadeias de effects (effect A seta state que dispara effect B) são o mesmo problema: calcule tudo no handler.

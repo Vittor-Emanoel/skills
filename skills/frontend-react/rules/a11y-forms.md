@@ -17,7 +17,7 @@ const [errors, setErrors] = useState<Record<string, string>>({})
 
 function handleSubmit(e: FormEvent) {
   e.preventDefault()
-  if (!email.includes('@')) setErrors({ email: 'Email inválido' })
+  if (!email.includes('@')) setErrors({ email: 'Invalid email' })
 }
 ```
 
@@ -25,8 +25,8 @@ function handleSubmit(e: FormEvent) {
 
 ```tsx
 const LoginSchema = z.object({
-  email: z.email('Email inválido'),
-  password: z.string().min(8, 'Mínimo de 8 caracteres'),
+  email: z.email('Invalid email'),
+  password: z.string().min(8, 'Must be at least 8 characters'),
 })
 type LoginInput = z.infer<typeof LoginSchema>
 
@@ -37,7 +37,7 @@ const login = useLogin()
   <Field label="Email" error={form.formState.errors.email?.message}>
     <input type="email" {...form.register('email')} />
   </Field>
-  <button type="submit" disabled={login.isPending}>Entrar</button>
+  <button type="submit" disabled={login.isPending}>Sign in</button>
 </form>
 ```
 

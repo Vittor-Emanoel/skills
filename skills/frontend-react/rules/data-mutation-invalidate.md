@@ -12,7 +12,6 @@ Depois de criar, editar ou remover, as queries que mostram aquele dado estão de
 
 ```ts
 const mutation = useMutation({ mutationFn: updateOrder })
-// a lista continua mostrando o valor antigo
 ```
 
 **Certo:**

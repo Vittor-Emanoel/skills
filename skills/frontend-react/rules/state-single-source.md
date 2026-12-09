@@ -12,14 +12,14 @@ Copiar uma prop para `useState` cria duas versões do mesmo dado: a cópia para 
 
 ```tsx
 function UserCard({ user }: Props) {
-  const [name, setName] = useState(user.name) // congela no primeiro render
+  const [name, setName] = useState(user.name)
 }
 
 const { data: users } = useUsers()
 const [list, setList] = useState<User[]>([])
 useEffect(() => { if (users) setList(users) }, [users])
 
-const [selected, setSelected] = useState<User | null>(null) // fica velho quando users muda
+const [selected, setSelected] = useState<User | null>(null)
 ```
 
 **Certo:**

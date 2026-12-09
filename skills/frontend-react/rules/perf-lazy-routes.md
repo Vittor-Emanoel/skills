@@ -11,7 +11,7 @@ Importar todas as páginas e libs pesadas no topo coloca tudo no bundle inicial,
 **Errado:**
 
 ```tsx
-import { ReportsPage } from '@/features/reports/ReportsPage'
+import { ReportsPage } from '@/view/pages/Reports'
 import { Chart } from 'heavy-chart-lib'
 ```
 
@@ -19,7 +19,7 @@ import { Chart } from 'heavy-chart-lib'
 
 ```tsx
 const ReportsPage = lazy(() =>
-  import('@/features/reports/ReportsPage').then((m) => ({ default: m.ReportsPage })),
+  import('@/view/pages/Reports').then((m) => ({ default: m.ReportsPage })),
 )
 
 <Suspense fallback={<PageSkeleton />}>

@@ -13,8 +13,8 @@ Quando um membro novo é adicionado à union, o compilador deve apontar cada lug
 ```ts
 function label(status: Status) {
   switch (status) {
-    case 'pending': return 'Pendente'
-    case 'paid': return 'Pago'
+    case 'pending': return 'Pending'
+    case 'paid': return 'Paid'
     default: return ''
   }
 }
@@ -25,12 +25,12 @@ function label(status: Status) {
 ```ts
 function label(status: Status): string {
   switch (status) {
-    case 'pending': return 'Pendente'
-    case 'paid': return 'Pago'
-    case 'canceled': return 'Cancelado'
+    case 'pending': return 'Pending'
+    case 'paid': return 'Paid'
+    case 'canceled': return 'Canceled'
     default: {
       const _exhaustive: never = status
-      throw new Error(`Status não tratado: ${_exhaustive}`)
+      throw new Error(`Unhandled status: ${_exhaustive}`)
     }
   }
 }

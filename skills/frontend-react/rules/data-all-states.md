@@ -22,7 +22,7 @@ const { data: orders, status, error, refetch } = useOrders(filters)
 
 if (status === 'pending') return <OrdersSkeleton />
 if (status === 'error') return <ErrorState error={error} onRetry={refetch} />
-if (orders.length === 0) return <EmptyState title="Nenhum pedido encontrado" />
+if (orders.length === 0) return <EmptyState title="No orders found" />
 
 return <ul>{orders.map((o) => <OrderRow key={o.id} order={o} />)}</ul>
 ```

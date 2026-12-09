@@ -13,13 +13,12 @@ Keys escritas à mão em cada lugar (`['orders']`, `['order', id]`, `['orders', 
 ```ts
 useQuery({ queryKey: ['orders', filters], ... })
 useQuery({ queryKey: ['order', id], ... })
-queryClient.invalidateQueries({ queryKey: ['orders-list'] }) // não bate com nenhuma
+queryClient.invalidateQueries({ queryKey: ['orders-list'] })
 ```
 
 **Certo:**
 
 ```ts
-// features/orders/queries.ts
 export const orderKeys = {
   all: ['orders'] as const,
   lists: () => [...orderKeys.all, 'list'] as const,

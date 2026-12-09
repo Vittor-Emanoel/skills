@@ -12,9 +12,9 @@ Quando o próximo valor depende do atual, passe uma função para o setter. Ler 
 
 ```tsx
 setCount(count + 1)
-setCount(count + 1) // incrementa 1, não 2
+setCount(count + 1)
 
-setItems([...items, newItem]) // dentro de um await ou setTimeout
+setItems([...items, newItem])
 ```
 
 **Certo:**

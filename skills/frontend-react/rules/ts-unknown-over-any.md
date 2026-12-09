@@ -22,7 +22,7 @@ const payload: any = JSON.parse(raw)
 
 ```ts
 function handleError(err: unknown) {
-  const message = err instanceof Error ? err.message : 'Erro inesperado'
+  const message = err instanceof Error ? err.message : 'Unexpected error'
   toast.error(message)
 }
 

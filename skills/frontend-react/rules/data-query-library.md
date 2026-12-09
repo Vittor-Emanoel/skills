@@ -26,7 +26,6 @@ function Orders() {
 **Certo:**
 
 ```ts
-// features/orders/queries.ts
 export function useOrders(filters: OrderFilters) {
   return useQuery({
     queryKey: orderKeys.list(filters),
@@ -41,4 +40,4 @@ function Orders() {
 }
 ```
 
-Componentes não chamam `fetch`/axios direto. A função de request fica em `api.ts`, o hook em `queries.ts`. State do cliente (modal aberto, aba ativa) continua em `useState` ou na store.
+Componentes não chamam `fetch`/axios direto. A função de request fica na camada de API/serviços e o hook na camada de hooks, conforme `arch-project-structure`. State do cliente (modal aberto, aba ativa) continua em `useState` ou na store.
