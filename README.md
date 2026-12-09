@@ -1,0 +1,66 @@
+# skills
+
+Skills pessoais para agentes (Claude Code, Cursor, Codex etc.). O objetivo é que o agente escreva código do jeito que eu escreveria e evite os erros que eu não aceito em review.
+
+## Skills
+
+| Skill | Escopo | Status |
+|---|---|---|
+| [`frontend-react`](skills/frontend-react/SKILL.md) | React + TypeScript + Tailwind (web) | v0.1 |
+| `react-native` | React Native / Expo | planejada |
+| `backend-node` | Node.js + TypeScript, Drizzle (migrations) | planejada |
+| `backend-csharp` | C# / .NET, Hangfire, Unit of Work, Repository, Strategy, Factory | planejada |
+
+## Estrutura
+
+```
+skills/<nome>/
+  SKILL.md          # frontmatter + categorias por prioridade + referência rápida
+  rules/<id>.md     # uma regra por arquivo: motivo, errado, certo, exceções
+```
+
+O formato segue o [vercel-react-best-practices](https://github.com/vercel-labs/agent-skills): o `SKILL.md` fica enxuto (só índice) e o agente abre `rules/<id>.md` quando precisa do detalhe.
+
+## Adicionando uma regra
+
+1. Escolha a categoria e use o prefixo dela no id (`state-`, `ts-`, `data-` ...).
+2. Crie `rules/<id>.md` a partir do template abaixo.
+3. Adicione uma linha na referência rápida do `SKILL.md`, na categoria certa.
+
+```md
+---
+title: <regra no imperativo, dizendo o que fazer>
+impact: CRITICAL | HIGH | MEDIUM-HIGH | MEDIUM | LOW
+tags: <tags>
+---
+
+## <título curto>
+
+<1-3 frases: o que dá errado sem a regra e por quê.>
+
+**Errado:**
+
+```tsx
+<o erro que o agente costuma cometer>
+```
+
+**Certo:**
+
+```tsx
+<o padrão esperado>
+```
+
+<exceções e casos-limite, se houver>
+```
+
+Escreva o título e a referência rápida no positivo (o que fazer). O exemplo "Errado" existe para o agente reconhecer o padrão ruim, não como instrução.
+
+## Instalação
+
+```bash
+# Claude Code (pessoal, todos os projetos)
+cp -r skills/frontend-react ~/.claude/skills/
+
+# ou por projeto
+cp -r skills/frontend-react .claude/skills/
+```
